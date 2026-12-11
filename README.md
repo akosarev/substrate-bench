@@ -46,7 +46,7 @@ December 2026. Small samples: read these as "works on this rig", not as general 
 | Worker pod killed mid-task | back in 17 s (median); task resumed from its last checkpoint; 5 of 6 valid runs finished, the sixth was refused by GitHub at pull request creation | 6 | `bench-out/results.csv`, Known limits |
 | Cluster internet cut for 120 s mid-task | 5 of 5 tasks continued on their own | 5 | `bench-out/results.csv` |
 | Same tasks, local vs actor | 12 of 12 solved in both, no operator action | 24 | `parity/results/` |
-| Twelve agents at once, 4 workers x 3 slots | 12 of 12 tasks done in 47 to 60 s; about 190 MB per agent; load 16.6 on 16 cores; 12 sleeping agents woken in under 0.9 s | 1 | `scale/results/` |
+| Twelve agents at once, 4 workers x 3 slots | 12 of 12 tasks done in 40 to 60 s; about 190 MB per agent; load 16.6 on 16 cores; 12 sleeping agents woken in under 0.9 s | 1 | `scale/results/` |
 | Cold start after boot | first actor running about 105 s after boot (median) | 3 | `bench-out/results.csv` |
 
 Every result is one row in `bench-out/results.csv`:
