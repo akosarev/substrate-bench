@@ -8,6 +8,29 @@ a network outage, a reboot, and how many actors fit.
 **Start here:** to run a Claude Code agent that sleeps while it waits for your answer, use
 [`starter/`](starter/README.md). It takes about 30 minutes on a kind cluster with Substrate.
 
+## How a sleeping agent works
+
+```mermaid
+sequenceDiagram
+    participant O as Orchestrator<br/>(starter-agent in starter/)
+    participant A as Actor<br/>(Claude Code in gVisor)
+    participant G as GitHub pull request
+    participant H as You
+
+    O->>A: task
+    A->>G: branch, draft pull request
+    A->>G: QUESTION comment
+    O->>A: suspend (about 0.4 s, memory saved)
+    Note over A: asleep: no CPU, no memory on a worker
+    H->>G: ANSWER comment
+    O->>A: resume (0.3 to 0.6 s)
+    Note over A: same claude process continues the same turn
+    A->>G: commits, pull request ready
+```
+
+The orchestrator only watches the pull request and calls suspend and resume. The agent never
+learns it slept: when it wakes, the answer is waiting.
+
 ## Findings
 
 One home PC (i7-12700K, 16 cores, WSL2, kind; see `bench-out/passport.txt`), November and
@@ -23,6 +46,7 @@ December 2026. Small samples: read these as "works on this rig", not as general 
 | Worker pod killed mid-task | back in 17 s (median); task resumed from its last checkpoint; 5 of 6 valid runs finished, the sixth was refused by GitHub at pull request creation | 6 | `bench-out/results.csv`, Known limits |
 | Cluster internet cut for 120 s mid-task | 5 of 5 tasks continued on their own | 5 | `bench-out/results.csv` |
 | Same tasks, local vs actor | 12 of 12 solved in both, no operator action | 24 | `parity/results/` |
+| Twelve agents at once, 4 workers x 3 slots | 12 of 12 tasks done in 47 to 60 s; about 190 MB per agent; load 16.6 on 16 cores; 12 sleeping agents woken in under 0.9 s | 1 | `scale/results/` |
 | Cold start after boot | first actor running about 105 s after boot (median) | 3 | `bench-out/results.csv` |
 
 Every result is one row in `bench-out/results.csv`:
@@ -39,6 +63,7 @@ ts_iso,test,run,metric,value,unit,notes
 | `netcut.sh` | Test 4 helper: drops the kind cluster's internet for N seconds, then restores it |
 | `boot/` | Boot hooks that run `bench.sh after-boot` (systemd user unit for Linux, LaunchAgent for macOS) |
 | `tasks.tsv` | Task list template for test 6 (replace the placeholders with your own repos) |
+| `scale/` | The twelve-agent test: the two scripts as run, and their results |
 | `starter/` | A minimal kit to reproduce the "agent sleeps while it waits for a human answer" flow yourself: image, actor template, egress policy, worker pool, a small CLI and a README |
 | `bench-out/` | Results from the rig described in `bench-out/passport.txt` |
 
