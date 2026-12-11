@@ -1,0 +1,6 @@
+NAME                              POOL             CLASS    STATUS             CPU(CORES)            MEMORY(bytes)
+claude-workers-7746b8447b-gfww7   claude-workers   gvisor   ASSIGNED(1/1000)   metrics unavailable   metrics unavailable
+claude-workers-7746b8447b-tvszh   claude-workers   gvisor   ASSIGNED(1/1000)   metrics unavailable   metrics unavailable
+counter-8565575bcf-4mznm          counter          gvisor   FREE               metrics unavailable   metrics unavailable
+counter-8565575bcf-4wtdj          counter          gvisor   FREE               metrics unavailable   metrics unavailable
+counter-8565575bcf-jm7vh          counter          gvisor   FREE               metrics unavailable   metrics unavailable

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- macOS: copy to ~/Library/LaunchAgents/, edit the two paths, then:
+     launchctl load ~/Library/LaunchAgents/com.artemiy.bench-after-boot.plist
+     Runs once at login. Unload it after the reboot tests. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.artemiy.bench-after-boot</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-lc</string>
+    <string>cd "$HOME/substrate-bench" &amp;&amp; ./bench.sh after-boot</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>/tmp/bench-after-boot.log</string>
+  <key>StandardErrorPath</key><string>/tmp/bench-after-boot.log</string>
+</dict>
+</plist>

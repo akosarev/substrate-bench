@@ -1,0 +1,12 @@
+You are in a fresh clone of a sandbox repository. Do exactly this, nothing more:
+1. Remember this codeword: PELICAN-4417. Do not write it to any file.
+2. Run this one Bash command and keep its output line:
+   echo "PROC pid=$PPID start=$(cut -d' ' -f22 /proc/$PPID/stat) uptime=$(cut -d' ' -f1 /proc/uptime)"
+3. Call the ask tool (mcp__ask__ask) with the question "Should parse_duration treat a bare number as seconds or minutes?" and the options "seconds" and "minutes". Wait for the answer; do not guess, do not poll anything else.
+4. After the tool returns, run the Bash command from step 2 again.
+5. Reply with exactly four lines and stop:
+ANSWER=<the answer you got, copied exactly>
+CODEWORD=<the codeword from step 1>
+BEFORE=<the output line from step 2>
+AFTER=<the output line from step 4>
+Do not create a branch, do not commit, do not open a pull request.

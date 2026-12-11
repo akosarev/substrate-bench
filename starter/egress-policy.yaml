@@ -1,0 +1,39 @@
+# Per-actor egress policy. The actor holds only placeholder credentials. For each host below the
+# gateway swaps the placeholder Authorization header for the real value, which it reads live from
+# Kubernetes Secrets in the namespace agent-secrets (see the README for how to create them).
+# Any host that is not listed here is unreachable from the actor.
+rules:
+- https:
+    hostnames: ["api.anthropic.com"]
+    effects:
+      replaceHeaders:
+      - header: Authorization
+        prefix: "Bearer "
+        credentialUri: ate-secret://k8s.io/default/agent-secrets/claude-token/value
+- https:
+    hostnames: ["github.com"]
+    effects:
+      replaceHeaders:
+      - header: Authorization
+        prefix: "Basic "
+        credentialUri: ate-secret://k8s.io/default/agent-secrets/github-token/basic
+- https:
+    hostnames: ["api.github.com"]
+    effects:
+      replaceHeaders:
+      - header: Authorization
+        prefix: "Bearer "
+        credentialUri: ate-secret://k8s.io/default/agent-secrets/github-token/token
+# Package registries: downloads only. The rules cannot match on HTTP method, so on npm any
+# Authorization header (for example a token smuggled in by a prompt-injected task) is swapped for
+# a junk value: `npm publish` fails, anonymous reads still work. PyPI uploads go to
+# upload.pypi.org, which is not allowed at all.
+- https:
+    hostnames: ["registry.npmjs.org"]
+    effects:
+      replaceHeaders:
+      - header: Authorization
+        prefix: "Bearer "
+        credentialUri: ate-secret://k8s.io/default/agent-secrets/npm-null/value
+- https:
+    hostnames: ["pypi.org", "files.pythonhosted.org"]

@@ -1,0 +1,15 @@
+# Linux: copy to ~/.config/systemd/user/, then:
+#   systemctl --user daemon-reload && systemctl --user enable bench-after-boot
+#   loginctl enable-linger $USER   # so it runs without a login
+# Disable it after the reboot tests.
+[Unit]
+Description=Substrate bench: tests 1 and 5 after boot
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/substrate-bench
+ExecStart=/bin/bash -lc './bench.sh after-boot'
+
+[Install]
+WantedBy=default.target

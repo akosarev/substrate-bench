@@ -1,0 +1,6 @@
+In a new folder parity/roman/ write a Python module roman.py (standard library only, must run on Python 3.10 and newer) with two functions:
+
+- to_roman(n): n is an int from 1 to 3999, returns the standard Roman numeral in upper case (4 is IV, 9 is IX, 40 is XL, 1994 is MCMXCIV). Any other int raises ValueError. A value that is not an int (including bool) raises TypeError.
+- from_roman(s): the reverse. It accepts only the exact upper-case numeral that to_roman produces for some number. Anything else (empty string, lower case, "IIII", "IC", "VX", surrounding spaces) raises ValueError. A value that is not a str raises TypeError.
+
+Add tests in parity/roman/test_roman.py that run with `python3 -m unittest` from that folder. Touch nothing outside parity/roman/.

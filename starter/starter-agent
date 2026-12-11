@@ -1,0 +1,290 @@
+#!/usr/bin/env bash
+# starter-agent: run a Claude Code task on an Agent Substrate actor, and put the actor to sleep
+# while the agent waits for a human answer.
+#
+#   starter-agent template <name> <agent-image-ref>   render actor-template.yaml, create the template,
+#                                                     wait for its golden snapshot (the image ref
+#                                                     must be pinned by digest: repo@sha256:...)
+#   starter-agent new <actor>                         create an actor with the egress policy, claim
+#                                                     its inbox, then suspend it
+#   starter-agent run [--actor A] [--model M] [--answer-from L1,L2] <owner/repo> <task...|->
+#                                                     queue a task (a task text of - reads stdin);
+#                                                     the actor wakes up if it is suspended.
+#                                                     Only the GitHub logins in --answer-from (or
+#                                                     $STARTER_ANSWER_FROM; default: the owner of
+#                                                     the repository) can answer its questions
+#   starter-agent wait <task-id> [timeout-s]          wait for the task result; never wakes a
+#                                                     suspended actor (default timeout 3600 s)
+#   starter-agent result [task-id]                    print the result of a task (default: the last)
+#   starter-agent state [actor]                       RUNNING, SUSPENDED, ... (default: the last actor)
+#   starter-agent suspend [actor]                     memory snapshot, then sleep
+#   starter-agent resume [actor]                      wake up; the same processes go on
+#
+# To answer a question the agent asked, post a comment on its pull request that starts with
+# "ANSWER:", for example:
+#   gh pr comment <number> -R <owner/repo> --body "ANSWER: minutes"
+#
+# Environment (all optional):
+#   STARTER_ATESPACE   atespace that holds the template and actors           (default: starter)
+#   STARTER_STATE      directory for tokens and cached results, mode 0700    (default: ~/.starter-agent)
+#   STARTER_POLICY     egress policy attached to every new actor             (default: ./egress-policy.yaml
+#                                                                             next to this script)
+#   REGISTRY           image registry the README pushes to; only the README commands use it.
+#                      Default: localhost:5001 (the kind local registry).
+#   STARTER_ANSWER_FROM  logins that may answer the agent's questions, comma-separated
+#                                                                            (default: repo owner)
+#   STARTER_WAKE_WAIT  seconds to wait for a free worker slot on resume      (default: 300)
+#
+# Needs: bash, kubectl with the kubectl-ate plugin, curl, jq. The inbox token of each actor is a
+# random string kept in $STARTER_STATE/<actor>.token (mode 0600). No GitHub or Claude credential is
+# read or printed here: the egress gateway injects those.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+AS="${STARTER_ATESPACE:-starter}"
+STATE="${STARTER_STATE:-$HOME/.starter-agent}"
+POLICY="${STARTER_POLICY:-$HERE/egress-policy.yaml}"
+die() { echo "starter-agent: $*" >&2; exit 1; }
+mkdir -p "$STATE"; chmod 700 "$STATE"
+
+# kubectl ate, with the CLI's warning lines about its token file hidden. Keeps the exit code.
+ate() {
+  local out rc=0
+  out=$(kubectl ate "$@" 2>&1) || rc=$?
+  grep -v token-file <<<"$out" || true
+  return "$rc"
+}
+
+# Substrate state of an actor (RUNNING, SUSPENDED, ...), read without waking it.
+ate_state() { kubectl ate get actor "$1" -a "$AS" 2>/dev/null | awk 'NR==2{sub("ACTOR_STATE_","",$4); print $4}'; }
+
+current_actor() {
+  [ -f "$STATE/current-actor" ] || die "no actor yet: run  starter-agent new <actor>"
+  cat "$STATE/current-actor"
+}
+tok() { cat "$STATE/$1.token"; }
+
+# A free local port, chosen by the kernel (bind to port 0).
+free_port() { python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])'; }
+
+# listener_is <port> <pid>: true when the TCP listener on 127.0.0.1:<port> belongs to <pid>.
+# Uses ss (Linux) or lsof (macOS). With neither tool it refuses, unless
+# STARTER_SKIP_LISTENER_CHECK=1 says you accept the risk on a single-user machine.
+listener_is() {
+  # Every listener on the port must be the proxy: at least one line, and each line must show
+  # exactly the proxy's pid. A line with no visible pid (another user's socket) fails.
+  local port="$1" pid="$2" lines line n=0 all tool="${STARTER_LISTENER_TOOL:-}"
+  [ -n "$tool" ] || { command -v ss >/dev/null && tool=ss; } || { command -v lsof >/dev/null && tool=lsof; } || true
+  if [ "$tool" = ss ]; then
+    lines=$(ss -Hltnp "sport = :$port" 2>/dev/null)
+  elif [ "$tool" = lsof ]; then
+    # Unprivileged lsof hides other users' sockets, so it cannot see a squatter run by someone
+    # else. netstat lists every listener without owners: the two counts must match.
+    lines=$(lsof -nP -iTCP:"$port" -sTCP:LISTEN -F p 2>/dev/null | grep '^p' | sed 's/^p/pid=/')
+    all=$(netstat -an -p tcp 2>/dev/null | awk -v p=".$port" '$NF=="LISTEN" && substr($4, length($4)-length(p)+1)==p' | wc -l | tr -d ' ')
+    [ "$all" = "$(grep -c . <<<"$lines")" ] || return 1
+  elif [ "${STARTER_SKIP_LISTENER_CHECK:-}" = 1 ]; then
+    return 0
+  else
+    echo "starter-agent: need ss or lsof to check who holds the proxy port" >&2; return 1
+  fi
+  while IFS= read -r line; do
+    [ -n "$line" ] || continue
+    n=$((n + 1))
+    [ "$(grep -o 'pid=[0-9]*' <<<"$line" | cut -d= -f2 | sort -u)" = "$pid" ] || return 1
+  done <<<"$lines"
+  [ "$n" -gt 0 ]
+}
+
+# with_proxy <actor> <cmd...>: run cmd with $INBOX set to a local URL that reaches the actor's
+# inbox through Substrate's router. The proxy resumes a suspended actor.
+with_proxy() {
+  local a="$1"; shift
+  local port pid rc ready=0
+  port=$(free_port) || { echo "starter-agent: cannot pick a free local port" >&2; return 1; }
+  kubectl ate proxy actor "$a" "$port:8700" -a "$AS" >/dev/null 2>&1 & pid=$!
+  # Another program could grab the port first and pose as the inbox. The proxy then fails to bind
+  # and exits, so the token goes out only if the proxy process is alive before and after the
+  # readiness check.
+  for _ in $(seq 1 60); do
+    kill -0 "$pid" 2>/dev/null || break
+    if curl -s -o /dev/null "http://127.0.0.1:$port/"; then ready=1; break; fi
+    sleep 0.5
+  done
+  if [ "$ready" = 1 ]; then sleep 0.5; kill -0 "$pid" 2>/dev/null || ready=0; fi
+  # The process being alive does not prove it owns the socket: check that the listener on the
+  # port is our proxy before the token goes out.
+  if [ "$ready" = 1 ] && ! listener_is "$port" "$pid"; then
+    ready=0; echo "starter-agent: port $port is not held by the proxy (pid $pid)" >&2
+  fi
+  if [ "$ready" != 1 ]; then
+    kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true
+    echo "starter-agent: the proxy to $a is not ready (or died): not sending the token" >&2
+    return 1
+  fi
+  rc=0; INBOX="http://127.0.0.1:$port" "$@" || rc=$?
+  kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true
+  return "$rc"
+}
+
+# claim <actor>: POST /claim with the actor's stored token (read from the file, never in argv).
+claim() {
+  jq -cn --arg a "$1" --rawfile t "$STATE/$1.token" '{actor:$a,token:$t}' |
+    curl -sS -X POST -H 'Content-Type: application/json' --data-binary @- "$INBOX/claim"
+}
+
+api() {  # api <actor> <METHOD> <path> [json]
+  local a="$1" m="$2" p="$3" d="${4:-}"
+  if [ -n "$d" ]; then
+    curl -sS -X "$m" -H "X-Inbox-Token: $(tok "$a")" -H 'Content-Type: application/json' --data-binary @- "$INBOX$p" <<<"$d"
+  else
+    curl -sS -X "$m" -H "X-Inbox-Token: $(tok "$a")" "$INBOX$p"
+  fi
+}
+
+# ate_resume <actor>: resume, retrying while every worker slot is taken ("no worker has room").
+ate_resume() {
+  local a="$1" wait="${STARTER_WAKE_WAIT:-300}" out rc waited=0
+  while :; do
+    rc=0; out=$(kubectl ate resume actor "$a" -a "$AS" 2>&1) || rc=$?
+    if ! grep -qi "no worker has room" <<<"$out"; then
+      if [ "$rc" -eq 0 ]; then grep -v token-file <<<"$out" | tail -1 || true; else grep -v token-file <<<"$out" | tail -3 >&2 || true; fi
+      return "$rc"
+    fi
+    [ "$waited" -lt "$wait" ] || die "no free worker slot for $a after ${wait}s (raise replicas in workerpool.yaml)"
+    sleep 5; waited=$((waited + 5))
+  done
+}
+
+cmd_template() {
+  local name="${1:?template name}" image="${2:?agent image ref, pinned by digest (repo@sha256:...)}"
+  [[ "$image" == *@sha256:* ]] || die "pin the image by digest: <repo>@sha256:<hex>"
+  sed -e "s#__AGENT_IMAGE__#$image#" -e "s#__NAME__#$name#" -e "s#__ATESPACE__#$AS#" \
+    "$HERE/actor-template.yaml" > "$STATE/$name.yaml"
+  # The atespace must exist before anything is created in it (else: FailedPrecondition).
+  kubectl ate get atespace "$AS" >/dev/null 2>&1 || ate create atespace "$AS" | tail -1
+  ate create actor-template -f "$STATE/$name.yaml" | tail -1
+  echo "waiting for the golden snapshot..."
+  for _ in $(seq 1 90); do
+    if ate get actor-template "$name" -a "$AS" -o yaml | grep -q snapshotTime; then
+      echo "$name" > "$STATE/current-template"; echo "template $name ready (current)"; return
+    fi
+    sleep 5
+  done
+  die "template $name has no snapshot after 7.5 minutes (is a worker running? kubectl get pods -n agent-workers)"
+}
+
+cmd_new() {
+  local a="${1:?actor name}" template
+  [[ "$a" =~ ^[a-z0-9][a-z0-9-]{0,40}$ ]] || die "bad actor name (lowercase letters, digits, dashes)"
+  [ -f "$STATE/$a.token" ] && die "$a already exists"
+  template="${STARTER_TEMPLATE:-$(cat "$STATE/current-template" 2>/dev/null || true)}"
+  [ -n "$template" ] || die "no template yet: run  starter-agent template <name> <image>"
+  ate create actor "$a" -a "$AS" --template "$template" | tail -1
+  ate create egress-policy "$a" -a "$AS" -f "$POLICY" | tail -1
+  ate_resume "$a" || true
+  local t out=""
+  t=$(head -c 48 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 48)
+  ( umask 077; printf '%s' "$t" > "$STATE/$a.token" )
+  for _ in 1 2 3 4 5 6; do
+    out=$(with_proxy "$a" claim "$a" || true); grep -q '"actor"' <<<"$out" && break; sleep 5
+  done
+  [ "$(jq -r '.claimed' <<<"$out" 2>/dev/null)" = true ] || { rm -f "$STATE/$a.token"; die "claim failed: $out"; }
+  # Until the next suspend the only durable snapshot predates the claim. Suspending now makes a
+  # snapshot that holds it.
+  ate suspend actor "$a" -a "$AS" | tail -1 || true
+  echo "$a" > "$STATE/current-actor"
+  echo "actor $a ready (suspended; it wakes up on its first task)"
+}
+
+cmd_run() {
+  local a="" model="" answer_from="${STARTER_ANSWER_FROM:-}"
+  while :; do case "${1:-}" in
+    --actor) a="${2:?actor}"; shift 2;;
+    --answer-from) answer_from="${2:?logins}"; shift 2;;
+    --model) model="${2:-}"; shift 2 || true
+      case "$model" in sonnet|opus|haiku) ;; *) die "--model must be sonnet, opus or haiku (got '$model')";; esac;;
+    *) break;;
+  esac; done
+  local repo="${1:?owner/repo}"; shift
+  [[ "$repo" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || die "repo must look like owner/name"
+  [ -n "$answer_from" ] || answer_from="${repo%%/*}"
+  [[ "$answer_from" =~ ^[A-Za-z0-9-]+(,[A-Za-z0-9-]+)*$ ]] || die "--answer-from must be comma-separated GitHub logins"
+  local task
+  if [ "${1:-}" = "-" ] || [ $# -eq 0 ]; then task=$(cat); else task="$*"; fi
+  [ -n "${task// }" ] || die "empty task"
+  [ -n "$a" ] || a=$(current_actor)
+  [ -f "$STATE/$a.token" ] || die "no token for $a in $STATE"
+  local id body out
+  id="t-$(date -u +%m%d-%H%M%S)-$(head -c2 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+  body=$(jq -cn --arg id "$id" --arg r "$repo" --arg t "$task" --arg m "$model" --arg af "$answer_from" \
+    '{id:$id,repo:$r,task:$t,model:(if $m == "" then null else $m end),answer_from:$af}')
+  out=$(with_proxy "$a" api "$a" POST /task "$body")
+  grep -q '"id"' <<<"$out" || die "queue failed on $a: $out"
+  echo "$id" > "$STATE/last-task"
+  echo "$a $id" >> "$STATE/tasks.log"
+  echo "queued $id on $a ($repo)"
+}
+
+actor_of() { awk -v id="$1" '$2==id{print $1}' "$STATE/tasks.log" 2>/dev/null | tail -1; }
+
+# Final results are cached, so reading one later never wakes an actor.
+cmd_result() {
+  local id="${1:-$(cat "$STATE/last-task" 2>/dev/null || true)}" a r
+  [ -n "$id" ] || die "no task yet"
+  mkdir -p "$STATE/results"
+  [ -f "$STATE/results/$id.json" ] && { cat "$STATE/results/$id.json"; return; }
+  a=$(actor_of "$id"); [ -n "$a" ] || die "unknown task $id"
+  r=$(with_proxy "$a" api "$a" GET "/result/$id")
+  case "$(jq -r '.state // empty' <<<"$r" 2>/dev/null)" in
+    done|failed) printf '%s\n' "$r" > "$STATE/results/$id.json";;
+  esac
+  printf '%s\n' "$r"
+}
+
+cmd_wait() {
+  local id="${1:-$(cat "$STATE/last-task" 2>/dev/null || true)}" limit="${2:-3600}" t0=$SECONDS a r st="" ast
+  [ -n "$id" ] || die "no task yet"
+  a=$(actor_of "$id"); [ -n "$a" ] || die "unknown task $id"
+  while :; do
+    ast=$(ate_state "$a")
+    if [ "$ast" = SUSPENDED ] && [ ! -f "$STATE/results/$id.json" ]; then
+      echo "$a is suspended: not waking it (resume it, or post the answer and resume)" >&2
+    else
+      r=$(cmd_result "$id" 2>/dev/null || true)
+      st=$(jq -r '.state // empty' <<<"$r" 2>/dev/null || true)
+      if [ "$st" = "done" ] || [ "$st" = failed ]; then
+        jq '{id,repo,actor,model,state,prs,cost_usd,attempts,error,result}' <<<"$r"
+        [ "$st" = "done" ]; return
+      fi
+    fi
+    [ $((SECONDS - t0)) -lt "$limit" ] || die "timeout waiting for $id (state: ${st:-unknown})"
+    sleep 20
+  done
+}
+
+cmd_suspend() {
+  local a="${1:-$(current_actor)}" s=""
+  ate suspend actor "$a" -a "$AS" | tail -1
+  for _ in 1 2 3 4 5 6 7 8 9 10; do s=$(ate_state "$a"); [ "$s" = SUSPENDED ] && break; sleep 2; done
+  echo "$a state: ${s:-unknown}"
+  [ "$s" = SUSPENDED ]
+}
+
+cmd_resume() {
+  local a="${1:-$(current_actor)}"
+  ate_resume "$a"
+  echo "$a state: $(ate_state "$a")"
+}
+
+c="${1:-}"; shift || true
+case "$c" in
+  template) cmd_template "$@";;
+  new) cmd_new "$@";;
+  run) cmd_run "$@";;
+  wait) cmd_wait "$@";;
+  result) cmd_result "$@";;
+  state) ate_state "${1:-$(current_actor)}";;
+  suspend) cmd_suspend "$@";;
+  resume) cmd_resume "$@";;
+  *) sed -n '2,25p' "$0"; exit 2;;
+esac

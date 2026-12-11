@@ -1,0 +1,6 @@
+# id	repo_url	prompt	check_command
+# Tab-separated. Use your own repos only. The check command must exit 0 when the task is done.
+# Examples of the shape; replace with your 5-10 real tasks before Sun 6 Dec.
+t1	git@github.com:YOUR_USER/YOUR_REPO.git	Add input validation to the /items POST handler and a test for a missing name field	pytest -q tests/test_items.py
+t2	git@github.com:YOUR_USER/YOUR_REPO.git	Fix the failing test in tests/test_dates.py without changing the test	pytest -q tests/test_dates.py
+t3	git@github.com:YOUR_USER/YOUR_INFRA.git	Add a variable for the VPC CIDR to the network module and use it everywhere it is hard-coded	terraform -chdir=modules/network validate

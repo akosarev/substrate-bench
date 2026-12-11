@@ -1,0 +1,6 @@
+run	answer	branch	head	check
+control-1	minutes	agent/t-1204-112049-055f	54139cc	rc=0
+down-120	seconds	agent/t-1204-112207-82a8	2c78b0f	rc=0
+down-600	minutes	agent/t-1204-112539-d4e7	d03e40f	rc=0
+down-1800	minutes	agent/t-1204-113732-7338	37caae8	rc=0
+down-7200	minutes	agent/t-1204-120905-bee6	7a01c85	rc=0

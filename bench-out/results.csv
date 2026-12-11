@@ -1,0 +1,351 @@
+ts_iso,test,run,metric,value,unit,notes
+2026-11-30T12:29:02Z,suspend_resume,1,suspend,415,ms,async
+2026-11-30T12:29:05Z,suspend_resume,1,resume,571,ms,
+2026-11-30T12:29:07Z,suspend_resume,2,suspend,406,ms,async
+2026-11-30T12:29:10Z,suspend_resume,2,resume,424,ms,
+2026-11-30T12:29:12Z,suspend_resume,3,suspend,412,ms,async
+2026-11-30T12:29:14Z,suspend_resume,3,resume,434,ms,
+2026-11-30T12:29:17Z,suspend_resume,4,suspend,417,ms,async
+2026-11-30T12:29:19Z,suspend_resume,4,resume,418,ms,
+2026-11-30T12:29:22Z,suspend_resume,5,suspend,419,ms,async
+2026-11-30T12:29:24Z,suspend_resume,5,resume,466,ms,
+2026-11-30T12:29:27Z,suspend_resume,6,suspend,540,ms,async
+2026-11-30T12:29:29Z,suspend_resume,6,resume,542,ms,
+2026-11-30T12:29:32Z,suspend_resume,7,suspend,431,ms,async
+2026-11-30T12:29:35Z,suspend_resume,7,resume,395,ms,
+2026-11-30T12:29:37Z,suspend_resume,8,suspend,560,ms,async
+2026-11-30T12:29:40Z,suspend_resume,8,resume,455,ms,
+2026-11-30T12:29:42Z,suspend_resume,9,suspend,441,ms,async
+2026-11-30T12:29:45Z,suspend_resume,9,resume,435,ms,
+2026-11-30T12:29:47Z,suspend_resume,10,suspend,394,ms,async
+2026-11-30T12:29:49Z,suspend_resume,10,resume,410,ms,
+2026-11-30T12:29:52Z,suspend_resume,sync,suspend_sync,430,ms,snapshot uploaded
+2026-11-30T12:33:12Z,capacity,1,start_latency,814,ms,host_mem_used_mb=4574
+2026-11-30T12:33:13Z,capacity,2,start_latency,807,ms,host_mem_used_mb=4628
+2026-11-30T12:35:14Z,capacity,3,start_latency,-1,ms,host_mem_used_mb=4613
+2026-11-30T12:36:11Z,kill_worker,1,recovery,-1,ms,pod=claude-workers-6dc76666b9-ghnzm; state seen after: ACTOR_STATE_CRASHED
+2026-11-30T12:36:36Z,kill_worker,1,manual_revert,365,ms,revert to SUSPENDED
+2026-11-30T12:36:36Z,kill_worker,1,manual_resume,853,ms,resume after revert
+2026-12-02T15:58:51Z,kill_worker,2,crash_seen,1994,ms,pod=claude-workers-7746b8447b-fvvsj
+2026-12-02T15:58:51Z,kill_worker,2,healed,18460,ms,state after: ACTOR_STATE_SUSPENDED
+2026-12-02T15:59:22Z,kill_worker,3,crash_seen,1474,ms,pod=claude-workers-7746b8447b-9np5k
+2026-12-02T15:59:22Z,kill_worker,3,healed,23769,ms,state after: ACTOR_STATE_SUSPENDED
+2026-12-02T15:59:52Z,kill_worker,4,crash_seen,928,ms,pod=claude-workers-7746b8447b-9shfp
+2026-12-02T15:59:52Z,kill_worker,4,healed,22956,ms,state after: ACTOR_STATE_SUSPENDED
+2026-12-02T16:00:23Z,kill_worker,5,crash_seen,865,ms,pod=claude-workers-7746b8447b-h9ht8
+2026-12-02T16:00:23Z,kill_worker,5,healed,24159,ms,state after: ACTOR_STATE_SUSPENDED
+2026-12-02T16:00:54Z,kill_worker,6,crash_seen,975,ms,pod=claude-workers-7746b8447b-jblzz
+2026-12-02T16:00:54Z,kill_worker,6,healed,24033,ms,state after: ACTOR_STATE_SUSPENDED
+2026-12-02T16:01:33Z,capacity,1,start_latency,1225,ms,host_mem_used_mb=6308
+2026-12-02T16:01:35Z,capacity,2,start_latency,1195,ms,host_mem_used_mb=6310
+2026-12-02T16:01:36Z,capacity,3,start_latency,1222,ms,host_mem_used_mb=6353
+2026-12-02T16:01:38Z,capacity,4,start_latency,1221,ms,host_mem_used_mb=6317
+2026-12-02T16:01:39Z,capacity,5,start_latency,1306,ms,host_mem_used_mb=6315
+2026-12-02T16:01:41Z,capacity,6,start_latency,1241,ms,host_mem_used_mb=6327
+2026-12-02T16:03:12Z,capacity,7,start_latency,-1,ms,host_mem_used_mb=5728
+2026-12-02T16:10:17Z,coldstart,1,boot_to_api,17904,ms,
+2026-12-02T16:20:17Z,coldstart,1,boot_to_first_actor,-1,ms,fresh actor bench-cold-1
+2026-12-02T16:20:17Z,reboot,1,actor_state_after_boot,0,-,bench-sr=ACTOR_STATE_SUSPENDED
+2026-12-02T16:20:17Z,reboot,1,actor_state_after_boot,0,-,w-24=ACTOR_STATE_SUSPENDED
+2026-12-02T16:20:17Z,reboot,1,actor_state_after_boot,0,-,w-25=ACTOR_STATE_SUSPENDED
+2026-12-02T16:20:17Z,reboot,1,actor_state_after_boot,0,-,w-90=ACTOR_STATE_SUSPENDED
+2026-12-02T16:20:17Z,reboot,1,actor_state_after_boot,0,-,110c391b-25d0-4dcc-bce8-63a358ac3f39=ACTOR_STATE_SUSPENDED
+2026-12-02T16:20:17Z,reboot,1,actor_state_after_boot,0,-,6428005a-c1cc-4223-b05b-31244acee983=ACTOR_STATE_SUSPENDED
+2026-12-02T16:20:17Z,reboot,1,actor_state_after_boot,0,-,b40d47ac-ae8c-4c73-b3fd-ab921371e19b=ACTOR_STATE_SUSPENDED
+2026-12-02T16:20:17Z,reboot,1,actor_state_after_boot,0,-,0ec745ae-f379-458e-a70f-f8adeb0d6bef=ACTOR_STATE_SUSPENDED
+2026-12-02T16:20:17Z,reboot,1,actor_state_after_boot,0,-,p-4=ACTOR_STATE_SUSPENDED
+2026-12-02T16:20:17Z,reboot,1,actor_state_after_boot,0,-,p-5=ACTOR_STATE_SUSPENDED
+2026-12-02T16:20:17Z,reboot,1,actors_recovered,10/10,count,
+2026-12-03T10:31:29Z,coldstart,2,boot_to_api,9425,ms,
+2026-12-03T10:32:39Z,coldstart,2,boot_to_substrate,79574,ms,
+2026-12-03T10:33:11Z,coldstart,2,boot_to_first_actor,112259,ms,fresh actor bench-cold-2
+2026-12-03T10:33:12Z,reboot,2,actor_state_after_boot,0,-,bench-sr=ACTOR_STATE_SUSPENDED
+2026-12-03T10:33:12Z,reboot,2,actor_state_after_boot,0,-,w-24=ACTOR_STATE_SUSPENDED
+2026-12-03T10:33:12Z,reboot,2,actor_state_after_boot,0,-,w-25=ACTOR_STATE_SUSPENDED
+2026-12-03T10:33:12Z,reboot,2,actor_state_after_boot,0,-,w-90=ACTOR_STATE_SUSPENDED
+2026-12-03T10:33:12Z,reboot,2,actor_state_after_boot,0,-,110c391b-25d0-4dcc-bce8-63a358ac3f39=ACTOR_STATE_SUSPENDED
+2026-12-03T10:33:12Z,reboot,2,actor_state_after_boot,0,-,6428005a-c1cc-4223-b05b-31244acee983=ACTOR_STATE_SUSPENDED
+2026-12-03T10:33:12Z,reboot,2,actor_state_after_boot,0,-,b40d47ac-ae8c-4c73-b3fd-ab921371e19b=ACTOR_STATE_SUSPENDED
+2026-12-03T10:33:12Z,reboot,2,actor_state_after_boot,0,-,0ec745ae-f379-458e-a70f-f8adeb0d6bef=ACTOR_STATE_SUSPENDED
+2026-12-03T10:33:12Z,reboot,2,actor_state_after_boot,0,-,p-4=ACTOR_STATE_SUSPENDED
+2026-12-03T10:33:12Z,reboot,2,actor_state_after_boot,0,-,p-5=ACTOR_STATE_SUSPENDED
+2026-12-03T10:33:12Z,reboot,2,actors_recovered,10/10,count,
+2026-12-03T11:04:58Z,netcut,1,outage_ms,120000,-,
+2026-12-03T11:04:58Z,netcut,1,continued_alone,yes,-,
+2026-12-03T11:04:58Z,netcut,1,task_duration_s,214,-,
+2026-12-03T11:44:07Z,netcut,2,outage_ms,120000,-,
+2026-12-03T11:44:07Z,netcut,2,continued_alone,yes,-,
+2026-12-03T11:44:07Z,netcut,2,task_duration_s,254,-,
+2026-12-03T11:44:07Z,netcut,3,outage_ms,120000,-,
+2026-12-03T11:44:07Z,netcut,3,continued_alone,yes,-,
+2026-12-03T11:44:07Z,netcut,3,task_duration_s,257,-,
+2026-12-03T11:44:07Z,netcut,4,outage_ms,120000,-,
+2026-12-03T11:44:07Z,netcut,4,continued_alone,yes,-,
+2026-12-03T11:44:07Z,netcut,4,task_duration_s,219,-,
+2026-12-03T11:44:07Z,netcut,5,outage_ms,120000,-,
+2026-12-03T11:44:07Z,netcut,5,continued_alone,yes,-,
+2026-12-03T11:44:07Z,netcut,5,task_duration_s,213,-,
+2026-12-03T11:44:07Z,netcut_baseline,1,task_duration_s,33,-,
+2026-12-03T11:47:22Z,coldstart,3,boot_to_api,8858,ms,
+2026-12-03T11:48:46Z,coldstart,3,boot_to_substrate,93001,ms,
+2026-12-03T11:48:50Z,coldstart,3,boot_to_first_actor,97182,ms,fresh actor bench-cold-3
+2026-12-03T11:48:50Z,reboot,3,actor_state_after_boot,0,-,bench-sr=ACTOR_STATE_SUSPENDED
+2026-12-03T11:48:50Z,reboot,3,actor_state_after_boot,0,-,w-24=ACTOR_STATE_SUSPENDED
+2026-12-03T11:48:50Z,reboot,3,actor_state_after_boot,0,-,w-25=ACTOR_STATE_SUSPENDED
+2026-12-03T11:48:50Z,reboot,3,actor_state_after_boot,0,-,w-90=ACTOR_STATE_SUSPENDED
+2026-12-03T11:48:50Z,reboot,3,actor_state_after_boot,0,-,110c391b-25d0-4dcc-bce8-63a358ac3f39=ACTOR_STATE_SUSPENDED
+2026-12-03T11:48:50Z,reboot,3,actor_state_after_boot,0,-,6428005a-c1cc-4223-b05b-31244acee983=ACTOR_STATE_SUSPENDED
+2026-12-03T11:48:50Z,reboot,3,actor_state_after_boot,0,-,b40d47ac-ae8c-4c73-b3fd-ab921371e19b=ACTOR_STATE_SUSPENDED
+2026-12-03T11:48:51Z,reboot,3,actor_state_after_boot,0,-,0ec745ae-f379-458e-a70f-f8adeb0d6bef=ACTOR_STATE_SUSPENDED
+2026-12-03T11:48:51Z,reboot,3,actor_state_after_boot,0,-,p-4=ACTOR_STATE_SUSPENDED
+2026-12-03T11:48:51Z,reboot,3,actor_state_after_boot,0,-,p-5=ACTOR_STATE_SUSPENDED
+2026-12-03T11:48:51Z,reboot,3,actors_recovered,10/10,count,
+2026-12-03T14:03:16Z,parity_actor,t1-1,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor,t1-1,duration,25837,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor,t1-1,turns,2,count,
+2026-12-03T14:03:16Z,parity_actor,t1-1,cost,0.0709,usd,
+2026-12-03T14:03:16Z,parity_actor,t1-1,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor,t1-1,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor,t1-2,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor,t1-2,duration,35201,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor,t1-2,turns,4,count,
+2026-12-03T14:03:16Z,parity_actor,t1-2,cost,0.1028,usd,
+2026-12-03T14:03:16Z,parity_actor,t1-2,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor,t1-2,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor,t1-3,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor,t1-3,duration,34200,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor,t1-3,turns,4,count,
+2026-12-03T14:03:16Z,parity_actor,t1-3,cost,0.0992,usd,
+2026-12-03T14:03:16Z,parity_actor,t1-3,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor,t1-3,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor,t2-1,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor,t2-1,duration,48954,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor,t2-1,turns,4,count,
+2026-12-03T14:03:16Z,parity_actor,t2-1,cost,0.1373,usd,
+2026-12-03T14:03:16Z,parity_actor,t2-1,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor,t2-1,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor,t2-2,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor,t2-2,duration,46462,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor,t2-2,turns,5,count,
+2026-12-03T14:03:16Z,parity_actor,t2-2,cost,0.1389,usd,
+2026-12-03T14:03:16Z,parity_actor,t2-2,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor,t2-2,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor,t2-3,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor,t2-3,duration,49542,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor,t2-3,turns,5,count,
+2026-12-03T14:03:16Z,parity_actor,t2-3,cost,0.137,usd,
+2026-12-03T14:03:16Z,parity_actor,t2-3,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor,t2-3,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor,t3-1,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor,t3-1,duration,23629,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor,t3-1,turns,3,count,
+2026-12-03T14:03:16Z,parity_actor,t3-1,cost,0.0682,usd,
+2026-12-03T14:03:16Z,parity_actor,t3-1,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor,t3-1,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor,t3-2,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor,t3-2,duration,22626,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor,t3-2,turns,3,count,
+2026-12-03T14:03:16Z,parity_actor,t3-2,cost,0.0692,usd,
+2026-12-03T14:03:16Z,parity_actor,t3-2,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor,t3-2,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor,t3-3,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor,t3-3,duration,26685,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor,t3-3,turns,4,count,
+2026-12-03T14:03:16Z,parity_actor,t3-3,cost,0.0825,usd,
+2026-12-03T14:03:16Z,parity_actor,t3-3,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor,t3-3,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor,t4-1,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor,t4-1,duration,23897,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor,t4-1,turns,3,count,
+2026-12-03T14:03:16Z,parity_actor,t4-1,cost,0.0719,usd,
+2026-12-03T14:03:16Z,parity_actor,t4-1,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor,t4-1,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor,t4-2,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor,t4-2,duration,22553,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor,t4-2,turns,3,count,
+2026-12-03T14:03:16Z,parity_actor,t4-2,cost,0.0739,usd,
+2026-12-03T14:03:16Z,parity_actor,t4-2,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor,t4-2,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor,t4-3,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor,t4-3,duration,23312,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor,t4-3,turns,3,count,
+2026-12-03T14:03:16Z,parity_actor,t4-3,cost,0.075,usd,
+2026-12-03T14:03:16Z,parity_actor,t4-3,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor,t4-3,attempts,1,count,
+2026-12-03T14:03:16Z,parity_local,t1-1,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_local,t1-1,duration,13820,ms,claude process only
+2026-12-03T14:03:16Z,parity_local,t1-1,turns,2,count,
+2026-12-03T14:03:16Z,parity_local,t1-1,cost,0.0755,usd,
+2026-12-03T14:03:16Z,parity_local,t1-1,interventions,0,count,
+2026-12-03T14:03:16Z,parity_local,t1-2,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_local,t1-2,duration,10449,ms,claude process only
+2026-12-03T14:03:16Z,parity_local,t1-2,turns,2,count,
+2026-12-03T14:03:16Z,parity_local,t1-2,cost,0.0737,usd,
+2026-12-03T14:03:16Z,parity_local,t1-2,interventions,0,count,
+2026-12-03T14:03:16Z,parity_local,t1-3,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_local,t1-3,duration,14153,ms,claude process only
+2026-12-03T14:03:16Z,parity_local,t1-3,turns,2,count,
+2026-12-03T14:03:16Z,parity_local,t1-3,cost,0.0763,usd,
+2026-12-03T14:03:16Z,parity_local,t1-3,interventions,0,count,
+2026-12-03T14:03:16Z,parity_local,t2-1,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_local,t2-1,duration,34464,ms,claude process only
+2026-12-03T14:03:16Z,parity_local,t2-1,turns,2,count,
+2026-12-03T14:03:16Z,parity_local,t2-1,cost,0.1348,usd,
+2026-12-03T14:03:16Z,parity_local,t2-1,interventions,0,count,
+2026-12-03T14:03:16Z,parity_local,t2-2,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_local,t2-2,duration,33077,ms,claude process only
+2026-12-03T14:03:16Z,parity_local,t2-2,turns,3,count,
+2026-12-03T14:03:16Z,parity_local,t2-2,cost,0.1305,usd,
+2026-12-03T14:03:16Z,parity_local,t2-2,interventions,0,count,
+2026-12-03T14:03:16Z,parity_local,t2-3,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_local,t2-3,duration,34545,ms,claude process only
+2026-12-03T14:03:16Z,parity_local,t2-3,turns,3,count,
+2026-12-03T14:03:16Z,parity_local,t2-3,cost,0.1349,usd,
+2026-12-03T14:03:16Z,parity_local,t2-3,interventions,0,count,
+2026-12-03T14:03:16Z,parity_local,t3-1,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_local,t3-1,duration,12412,ms,claude process only
+2026-12-03T14:03:16Z,parity_local,t3-1,turns,3,count,
+2026-12-03T14:03:16Z,parity_local,t3-1,cost,0.0744,usd,
+2026-12-03T14:03:16Z,parity_local,t3-1,interventions,0,count,
+2026-12-03T14:03:16Z,parity_local,t3-2,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_local,t3-2,duration,12284,ms,claude process only
+2026-12-03T14:03:16Z,parity_local,t3-2,turns,3,count,
+2026-12-03T14:03:16Z,parity_local,t3-2,cost,0.074,usd,
+2026-12-03T14:03:16Z,parity_local,t3-2,interventions,0,count,
+2026-12-03T14:03:16Z,parity_local,t3-3,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_local,t3-3,duration,9362,ms,claude process only
+2026-12-03T14:03:16Z,parity_local,t3-3,turns,3,count,
+2026-12-03T14:03:16Z,parity_local,t3-3,cost,0.0724,usd,
+2026-12-03T14:03:16Z,parity_local,t3-3,interventions,0,count,
+2026-12-03T14:03:16Z,parity_local,t4-1,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_local,t4-1,duration,12601,ms,claude process only
+2026-12-03T14:03:16Z,parity_local,t4-1,turns,3,count,
+2026-12-03T14:03:16Z,parity_local,t4-1,cost,0.0797,usd,
+2026-12-03T14:03:16Z,parity_local,t4-1,interventions,0,count,
+2026-12-03T14:03:16Z,parity_local,t4-2,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_local,t4-2,duration,12020,ms,claude process only
+2026-12-03T14:03:16Z,parity_local,t4-2,turns,3,count,
+2026-12-03T14:03:16Z,parity_local,t4-2,cost,0.0788,usd,
+2026-12-03T14:03:16Z,parity_local,t4-2,interventions,0,count,
+2026-12-03T14:03:16Z,parity_local,t4-3,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_local,t4-3,duration,13038,ms,claude process only
+2026-12-03T14:03:16Z,parity_local,t4-3,turns,3,count,
+2026-12-03T14:03:16Z,parity_local,t4-3,cost,0.0777,usd,
+2026-12-03T14:03:16Z,parity_local,t4-3,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor_raw,t1-1,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor_raw,t1-1,duration,29207,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor_raw,t1-1,turns,3,count,
+2026-12-03T14:03:16Z,parity_actor_raw,t1-1,cost,0.0907,usd,
+2026-12-03T14:03:16Z,parity_actor_raw,t1-1,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor_raw,t1-1,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor_raw,t3-1,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor_raw,t3-1,duration,20954,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor_raw,t3-1,turns,3,count,
+2026-12-03T14:03:16Z,parity_actor_raw,t3-1,cost,0.0679,usd,
+2026-12-03T14:03:16Z,parity_actor_raw,t3-1,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor_raw,t3-1,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-1,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-1,duration,86404,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-1,turns,4,count,
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-1,cost,0.1393,usd,
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-1,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-1,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-1,suspended_for,30969,ms,suspend 45 s after the task started running; resume 30 s later
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-2,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-2,duration,87008,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-2,turns,5,count,
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-2,cost,0.1414,usd,
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-2,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-2,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-2,suspended_for,30870,ms,suspend 45 s after the task started running; resume 30 s later
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-3,solved,1,bool,held-out check parity/checks/check.py
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-3,duration,81442,ms,inside the actor inbox: home reset; clone; claude; push
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-3,turns,4,count,
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-3,cost,0.1303,usd,
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-3,interventions,0,count,
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-3,attempts,1,count,
+2026-12-03T14:03:16Z,parity_actor_suspend,t2-3,suspended_for,30833,ms,suspend 45 s after the task started running; resume 30 s later
+2026-12-04T14:12:03Z,needs_you,control-1,solved,1,bool,
+2026-12-04T14:12:03Z,needs_you,control-1,one_claude_process,1,bool,
+2026-12-04T14:12:03Z,needs_you,control-1,attempts,1,count,
+2026-12-04T14:12:03Z,needs_you,control-1,turns,5,count,
+2026-12-04T14:12:03Z,needs_you,control-1,cost,0.082597,usd,
+2026-12-04T14:12:03Z,needs_you,control-1,claude_duration,65837,ms,
+2026-12-04T14:12:03Z,needs_you,control-1,answer_to_done,22.2,s,
+2026-12-04T14:12:03Z,needs_you,down-120,solved,1,bool,
+2026-12-04T14:12:03Z,needs_you,down-120,one_claude_process,1,bool,
+2026-12-04T14:12:03Z,needs_you,down-120,attempts,1,count,
+2026-12-04T14:12:03Z,needs_you,down-120,turns,5,count,
+2026-12-04T14:12:03Z,needs_you,down-120,cost,0.085127,usd,
+2026-12-04T14:12:03Z,needs_you,down-120,claude_duration,67520,ms,
+2026-12-04T14:12:03Z,needs_you,down-120,asleep,131.4,s,
+2026-12-04T14:12:03Z,needs_you,down-120,suspend,483,ms,
+2026-12-04T14:12:03Z,needs_you,down-120,resume,298,ms,
+2026-12-04T14:12:03Z,needs_you,down-120,answer_to_running,9.3,s,
+2026-12-04T14:12:03Z,needs_you,down-120,running_to_done,23.1,s,
+2026-12-04T14:12:03Z,needs_you,down-120,stayed_suspended,1,bool,
+2026-12-04T14:12:03Z,needs_you,down-600,solved,1,bool,
+2026-12-04T14:12:03Z,needs_you,down-600,one_claude_process,1,bool,
+2026-12-04T14:12:03Z,needs_you,down-600,attempts,1,count,
+2026-12-04T14:12:03Z,needs_you,down-600,turns,7,count,
+2026-12-04T14:12:03Z,needs_you,down-600,cost,0.103915,usd,
+2026-12-04T14:12:03Z,needs_you,down-600,claude_duration,73484,ms,
+2026-12-04T14:12:03Z,needs_you,down-600,asleep,611.5,s,
+2026-12-04T14:12:03Z,needs_you,down-600,suspend,557,ms,
+2026-12-04T14:12:03Z,needs_you,down-600,resume,252,ms,
+2026-12-04T14:12:03Z,needs_you,down-600,answer_to_running,9.1,s,
+2026-12-04T14:12:03Z,needs_you,down-600,running_to_done,29.3,s,
+2026-12-04T14:12:03Z,needs_you,down-600,stayed_suspended,1,bool,
+2026-12-04T14:12:03Z,needs_you,down-1800,solved,1,bool,
+2026-12-04T14:12:03Z,needs_you,down-1800,one_claude_process,1,bool,
+2026-12-04T14:12:03Z,needs_you,down-1800,attempts,1,count,
+2026-12-04T14:12:03Z,needs_you,down-1800,turns,5,count,
+2026-12-04T14:12:03Z,needs_you,down-1800,cost,0.086254,usd,
+2026-12-04T14:12:03Z,needs_you,down-1800,claude_duration,70570,ms,
+2026-12-04T14:12:03Z,needs_you,down-1800,asleep,1807.5,s,
+2026-12-04T14:12:03Z,needs_you,down-1800,suspend,474,ms,
+2026-12-04T14:12:03Z,needs_you,down-1800,resume,507,ms,
+2026-12-04T14:12:03Z,needs_you,down-1800,answer_to_running,5.8,s,
+2026-12-04T14:12:03Z,needs_you,down-1800,running_to_done,20.6,s,
+2026-12-04T14:12:03Z,needs_you,down-1800,stayed_suspended,1,bool,
+2026-12-04T14:12:03Z,needs_you,down-7200,solved,1,bool,
+2026-12-04T14:12:03Z,needs_you,down-7200,one_claude_process,1,bool,
+2026-12-04T14:12:03Z,needs_you,down-7200,attempts,1,count,
+2026-12-04T14:12:03Z,needs_you,down-7200,turns,7,count,
+2026-12-04T14:12:03Z,needs_you,down-7200,cost,0.159455,usd,
+2026-12-04T14:12:03Z,needs_you,down-7200,claude_duration,75359,ms,
+2026-12-04T14:12:03Z,needs_you,down-7200,asleep,7212.8,s,
+2026-12-04T14:12:03Z,needs_you,down-7200,suspend,464,ms,
+2026-12-04T14:12:03Z,needs_you,down-7200,resume,481,ms,
+2026-12-04T14:12:03Z,needs_you,down-7200,answer_to_running,10.9,s,
+2026-12-04T14:12:03Z,needs_you,down-7200,running_to_done,30.2,s,
+2026-12-04T14:12:03Z,needs_you,down-7200,stayed_suspended,1,bool,
+2026-12-10T14:30:08Z,kill_task,1,healed,19713,ms,pod=claude-workers-7746b8447b-z2jp2; task=t-1210-142547-b465; kill at +240s
+2026-12-10T14:34:04Z,kill_task,1,task_finished,1,bool,attempt=2; state=done
+2026-12-10T14:34:04Z,kill_task,1,work_lost,113,s,resumed from: checkpoint; checkpoints=2
+2026-12-10T14:34:04Z,kill_task,1,total,495,s,cost_usd=0.174094
+2026-12-10T14:37:47Z,kill_task,2,healed,12616,ms,pod=claude-workers-7746b8447b-gfww7; task=t-1210-143432-64a9; kill at +181s
+2026-12-10T15:37:51Z,kill_task,2,task_finished,0,bool,attempt=1; state=?
+2026-12-10T15:37:51Z,kill_task,2,work_lost,-1,s,resumed from: none; checkpoints=?
+2026-12-10T15:37:51Z,kill_task,2,total,3797,s,cost_usd=?
+2026-12-10T15:43:07Z,kill_task,3,healed,14495,ms,pod=claude-workers-7746b8447b-tp689; task=t-1210-153751-9b6e; kill at +300s
+2026-12-10T16:43:25Z,kill_task,4,healed,17102,ms,pod=claude-workers-7746b8447b-vmnxf; task=t-1210-164006-334f; kill at +181s
+2026-12-10T16:46:58Z,kill_task,4,task_finished,1,bool,attempt=2; state=done
+2026-12-10T16:46:58Z,kill_task,4,work_lost,56,s,resumed from: checkpoint; checkpoints=2
+2026-12-10T16:46:58Z,kill_task,4,total,411,s,cost_usd=0.084555
+2026-12-10T16:52:12Z,kill_task,5,healed,12200,ms,pod=claude-workers-7746b8447b-rbmw7; task=t-1210-164659-ecf6; kill at +300s
+2026-12-10T16:52:36Z,kill_task,5,task_finished,1,bool,attempt=2; state=done
+2026-12-10T16:52:36Z,kill_task,5,work_lost,-1,s,resumed from: branch; checkpoints=0
+2026-12-10T16:52:36Z,kill_task,5,total,336,s,cost_usd=0.060783
+2026-12-10T16:58:55Z,kill_task,6,healed,17608,ms,pod=claude-workers-7746b8447b-ljh9n; task=t-1210-165236-6d89; kill at +361s
+2026-12-10T16:59:19Z,kill_task,6,task_finished,1,bool,attempt=2; state=done
+2026-12-10T16:59:19Z,kill_task,6,work_lost,-1,s,resumed from: branch; checkpoints=0
+2026-12-10T16:59:20Z,kill_task,6,total,402,s,cost_usd=0.055759
+2026-12-10T17:06:39Z,kill_task,7,healed,17543,ms,pod=claude-workers-7746b8447b-6vsbz; task=t-1210-165920-e269; kill at +421s
+2026-12-10T17:07:45Z,kill_task,7,task_finished,0,bool,attempt=2; state=failed
+2026-12-10T17:07:45Z,kill_task,7,work_lost,-1,s,resumed from: branch; checkpoints=2
+2026-12-10T17:07:45Z,kill_task,7,total,504,s,cost_usd=0.080976
+2026-12-10T17:16:58Z,kill_task,8,healed,24692,ms,pod=claude-workers-7746b8447b-z5b85; task=t-1210-170933-1228; kill at +420s
+2026-12-10T17:17:22Z,kill_task,8,task_finished,1,bool,attempt=2; state=done
+2026-12-10T17:17:22Z,kill_task,8,work_lost,174,s,resumed from: checkpoint; checkpoints=2
+2026-12-10T17:17:22Z,kill_task,8,total,468,s,cost_usd=0.057533

@@ -1,0 +1,35 @@
+# Base template for the starter actors, rendered by `starter-agent template`
+# (it fills in __NAME__, __ATESPACE__ and __AGENT_IMAGE__).
+# No task and no repository here: tasks arrive through the inbox in the image.
+metadata:
+  atespace: __ATESPACE__
+  name: __NAME__
+workerSelector:
+  matchLabels:
+    workload: starter-agent
+containers:
+- name: agent
+  image: __AGENT_IMAGE__
+  volumeMounts:
+  - name: system-info
+    mountPath: /run/ate/egress-trust-bundle
+  - name: work
+    mountPath: /work
+volumes:
+# The CA of the egress gateway, so the agent's tools trust the gateway's TLS inspection.
+- name: system-info
+  systemInfo:
+    dataSources:
+    - trustBundle:
+        names: [egress-mitm.ate.dev, system-roots.ate.dev]
+        path: trust-bundle.pem
+# Survives suspend, resume and restarts: the task spool, the repository clones, package caches.
+- name: work
+  durableDir: {}
+resources:
+  limits:
+    cpuMillicores: 1000
+    memoryBytes: 2147483648
+# A suspend keeps the whole memory of the actor, so a running claude process can go on after a resume.
+snapshotConfig:
+  preferredFidelity: SNAPSHOT_FIDELITY_MEMORY

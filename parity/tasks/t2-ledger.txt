@@ -1,0 +1,29 @@
+In a new folder parity/ledger/ build a small command-line tool ledger.py (Python standard library only, must run on Python 3.10 and newer). It reads a CSV file of transactions and has three subcommands. Run as `python3 ledger.py <subcommand> <file>`.
+
+Input file: UTF-8 CSV whose first line is exactly the header `date,account,amount,currency`. Each further line is one transaction. Line numbers start at 1 for the header. Blank lines are not allowed (they are bad rows).
+
+A row is valid when all of these hold:
+- it has exactly 4 fields;
+- date is a real calendar date written YYYY-MM-DD;
+- account is not empty after stripping spaces (use the stripped value);
+- amount is a decimal number with an optional leading minus, at least one digit before the optional point and at most 2 digits after it (`12`, `-3.5`, `0.07` are fine; `1e3`, `.5`, `1.234`, `+1`, `1,5` are not);
+- currency is exactly 3 upper-case ASCII letters.
+
+Subcommands:
+
+1. `validate`: if the header is wrong, print `line 1: bad header` to stderr and exit 1. Otherwise print one line to stderr for every bad row, in file order, as `line N: REASON`, where REASON is the first failing rule in the order above: `bad field count`, `bad date`, `empty account`, `bad amount`, `bad currency`. Exit 1 if any row is bad. If everything is valid print `ok` to stdout and exit 0.
+
+2. `balance`: print the sum of amounts for every (account, currency) pair, one per line, as `account<TAB>currency<TAB>amount`, sorted by account, then currency (plain string order). Exit 0.
+
+3. `monthly`: print the sum of amounts for every (month, currency) pair, one per line, as `YYYY-MM<TAB>currency<TAB>amount`, sorted by month, then currency. Exit 0.
+
+For `balance` and `monthly`: amounts are always printed with exactly 2 digits after the point, sums must be exact (0.10 + 0.20 is 0.30; use decimal arithmetic, not floats), a zero sum is printed as `0.00` and never as `-0.00`. If the file is not valid (by the rules of `validate`), print nothing to stdout, print `invalid input` to stderr and exit 2. A file with only the header prints nothing and exits 0.
+
+For all subcommands: a missing file prints `no such file` to stderr and exits 2. An unknown or missing subcommand exits 2.
+
+Also add:
+- tests in parity/ledger/test_ledger.py that run with `python3 -m unittest` from that folder and cover all three subcommands;
+- parity/ledger/README.md with a short description and one example per subcommand;
+- parity/ledger/sample.csv with at least 6 valid rows over 2 months and 2 currencies.
+
+Touch nothing outside parity/ledger/.

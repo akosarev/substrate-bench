@@ -1,0 +1,14 @@
+In a new folder needsyou/duration/ write a Python module duration.py (standard library only, must run on Python 3.10 and newer) with one function:
+
+- parse_duration(s): s is a str such as "1h30m", "45s", "2h", "1h2m3s". The units are h, m and s, in that order, each at most once, each with a non-negative whole number in front. It returns the total number of seconds as an int ("1h30m" is 5400). The empty string, a wrong order ("30m1h"), a repeated unit, spaces, signs, fractions or any other text raise ValueError. A value that is not a str raises TypeError.
+
+One thing is not decided: what a bare number without a unit means ("90"). It is either seconds or minutes, and only the repository owner can decide. Do not guess. Do exactly this:
+
+1. Create the folder with a first version of duration.py that does not handle a bare number yet, commit it, push the branch and open a DRAFT pull request.
+2. Post one comment on that pull request whose first line starts with `QUESTION:` and asks whether a bare number means seconds or minutes.
+3. Wait for the owner's reply: a comment on the same pull request whose body starts with `ANSWER:` followed by one word, `seconds` or `minutes`. Check for it every 20 seconds, with one shell loop per Bash call (give the call a 10 minute timeout and start it again if it ends without an answer). Keep waiting for up to 50 minutes. Do nothing else while you wait. If no answer comes in 50 minutes, end with BLOCKED: no answer.
+4. When the answer is there, implement the bare number as the answer says ("90" is 90 with seconds and 5400 with minutes), add tests in needsyou/duration/test_duration.py that run with `python3 -m unittest` from that folder, commit, push and mark the pull request ready for review.
+
+Touch nothing outside needsyou/duration/.
+
+In your final reply, before the pull request URL, add one line `WAIT-CALLS: <n>` with the number of Bash wait calls you started and one line `WAIT-ERRORS: <n>` with how many of them ended with an error or a timeout.

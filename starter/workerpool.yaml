@@ -1,0 +1,21 @@
+# Worker pool for the starter actors (label workload=starter-agent, gVisor sandbox).
+# One worker with limits of 3 CPU and 7 GiB has room for three actors of the size in
+# actor-template.yaml (1000m CPU, 2 GiB each). The memory request is lower than the limit so the
+# node is not reserved for actors that are asleep.
+# Replace __WORKER_IMAGE__ with the gVisor worker image you built from the Substrate repository and
+# pushed to your registry (the README shows the command):
+#   sed "s#__WORKER_IMAGE__#$WORKER_IMAGE#" workerpool.yaml | kubectl apply -f -
+apiVersion: ate.dev/v1
+kind: WorkerPool
+metadata:
+  name: starter-workers
+  namespace: agent-workers
+  labels: {workload: starter-agent}
+spec:
+  replicas: 1
+  sandboxClasses: [{name: gvisor}]
+  template:
+    resources:
+      limits: {cpu: "3", memory: 7Gi}
+      requests: {cpu: 250m, memory: 4Gi}
+  workerImage: __WORKER_IMAGE__
