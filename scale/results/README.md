@@ -14,7 +14,7 @@ opened a pull request. Raw rows: `2026-12-10/tasks.csv`, `2026-12-10/host.csv`.
 | | |
 | --- | --- |
 | Tasks done | 12 of 12, one attempt each |
-| Time from submit to done | 47 to 60 s, median 52.5 s |
+| Time from submit to done | 40 to 60 s, median 52.5 s |
 | Cost, all twelve | 1.38 USD |
 | Memory used by Linux | 6.4 GB before, 8.6 GB at the peak: about 190 MB per running agent |
 | Memory still available, lowest | 15.4 GB |
