@@ -135,9 +135,11 @@ claim() {
 api() {  # api <actor> <METHOD> <path> [json]
   local a="$1" m="$2" p="$3" d="${4:-}"
   if [ -n "$d" ]; then
-    curl -sS -X "$m" -H "X-Inbox-Token: $(tok "$a")" -H 'Content-Type: application/json' --data-binary @- "$INBOX$p" <<<"$d"
+    # The token goes in through a header file (printf is a builtin), never on curl's command line,
+    # where any local user could read it with ps.
+    curl -sS -X "$m" -H @<(printf 'X-Inbox-Token: %s\n' "$(tok "$a")") -H 'Content-Type: application/json' --data-binary @- "$INBOX$p" <<<"$d"
   else
-    curl -sS -X "$m" -H "X-Inbox-Token: $(tok "$a")" "$INBOX$p"
+    curl -sS -X "$m" -H @<(printf 'X-Inbox-Token: %s\n' "$(tok "$a")") "$INBOX$p"
   fi
 }
 

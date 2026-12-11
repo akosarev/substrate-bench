@@ -196,6 +196,9 @@ check "run sends the repo" "own/repo" "$(jq -r .repo "$T/task.json")"
 check "run sends the task" "Do the thing" "$(jq -r .task "$T/task.json")"
 check "run sends no model by default" "null" "$(jq -r .model "$T/task.json")"
 check "run lets only the repo owner answer by default" "own" "$(jq -r .answer_from "$T/task.json")"
+TOKEN_NOW=$(cat "$T/state/s-1.token")
+grep -qF "$TOKEN_NOW" "$FAKE_LOG" && nok "the inbox token shows up on a command line" || ok "the inbox token never shows up on a command line"
+grep -qE '^curl .*-H @' "$FAKE_LOG" && ok "curl gets the token header from a file" || nok "no header file passed to curl"
 grep -Eq 'ate proxy actor s-1 [0-9]+:8700' "$FAKE_LOG" \
   && ok "run proxies on a port the kernel picked" || nok "no proxy line with a port in the log"
 case "$(jq -r .id "$T/task.json")" in t-*) ok "run makes a task id";; *) nok "bad task id";; esac
