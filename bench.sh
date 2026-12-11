@@ -18,8 +18,8 @@ TEMPLATE="${TEMPLATE:-claude-bench}"
 PREFIX="${PREFIX:-bench}"
 OUT="${OUT:-./bench-out}"
 TIMEOUT="${TIMEOUT:-600}"
-# Egress policy attached to every actor this script creates (as pc-agent does). Empty = none.
-EGRESS_POLICY="${EGRESS_POLICY-$HOME/agents/agent-config/pc/egress-policy.yaml}"
+# Egress policy file attached to every actor this script creates. Empty = none.
+EGRESS_POLICY="${EGRESS_POLICY:-}"
 export PATH="$HOME/go/bin:$PATH"   # kubectl-ate lives in ~/go/bin on the PC
 CSV="$OUT/results.csv"
 mkdir -p "$OUT"

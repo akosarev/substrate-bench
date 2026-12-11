@@ -5,6 +5,26 @@ Measurement harness for running Claude Code agents as actors on
 whether agents can run unattended on one box: cold start, suspend and resume, a killed worker,
 a network outage, a reboot, and how many actors fit.
 
+**Start here:** to run a Claude Code agent that sleeps while it waits for your answer, use
+[`starter/`](starter/README.md). It takes about 30 minutes on a kind cluster with Substrate.
+
+## Findings
+
+One home PC (i7-12700K, 16 cores, WSL2, kind; see `bench-out/passport.txt`), November and
+December 2026. Small samples: read these as "works on this rig", not as general numbers.
+
+| What | Result | Runs | Details |
+| --- | --- | --- | --- |
+| Suspend / resume an idle agent | median 418 ms / 434 ms, worst 560 ms / 571 ms | 10 | `bench-out/results.csv` |
+| Agent asks on its pull request, sleeps, wakes on the answer | 5 of 5 solved with one `claude` process; asleep up to 2 h; resume under 0.6 s | 5 | `needs-you/results/` |
+| Host reboot | 10 of 10 actors back after each reboot | 3 | `bench-out/results.csv` |
+| VM restart while an agent sleeps mid-turn | the same turn continued after the answer; one run met every rule of the protocol, three had too short a downtime to count | 4 | `reboot-frozen/results/` |
+| Worker pod killed under an idle agent | back in 24 s (median) | 5 | `bench-out/results.csv` |
+| Worker pod killed mid-task | back in 17 s (median); task resumed from its last checkpoint; 5 of 6 valid runs finished, the sixth was refused by GitHub at pull request creation | 6 | `bench-out/results.csv`, Known limits |
+| Cluster internet cut for 120 s mid-task | 5 of 5 tasks continued on their own | 5 | `bench-out/results.csv` |
+| Same tasks, local vs actor | 12 of 12 solved in both, no operator action | 24 | `parity/results/` |
+| Cold start after boot | first actor running about 105 s after boot (median) | 3 | `bench-out/results.csv` |
+
 Every result is one row in `bench-out/results.csv`:
 
 ```
@@ -39,7 +59,7 @@ Set these in the environment before running `bench.sh`:
 | `OUT` | output directory | `./bench-out` |
 | `SUBSTRATE_DIR` | local Substrate clone, for the commit id in the passport | unset |
 | `TIMEOUT` | seconds to wait for a state change | `600` |
-| `EGRESS_POLICY` | egress policy attached to every actor the script creates; empty for none | `~/agents/agent-config/pc/egress-policy.yaml` |
+| `EGRESS_POLICY` | egress policy file attached to every actor the script creates; empty for none (`starter/egress-policy.yaml` is an example) | empty |
 
 ## Tests
 
@@ -49,7 +69,7 @@ Set these in the environment before running `bench.sh`:
 | 1 | Cold start | boot hook runs `./bench.sh after-boot` |
 | 2 | Suspend and resume | `./bench.sh suspend-resume 10` |
 | 3 | Kill worker pod | `./bench.sh kill-worker <pod>` |
-| 3b | Kill worker mid-task | `./bench.sh kill-task agent-workers 240` (needs pc-agent with requeue, inbox image with checkpoints) |
+| 3b | Kill worker mid-task | `./bench.sh kill-task agent-workers 240` (needs an orchestrator that queues a lost task again and an inbox that pushes checkpoints; mine is private, so this test is not reproducible as is) |
 | 4 | Network off | `sudo ./netcut.sh 120` while a task runs, then `./bench.sh note netcut <run> <metric> <value>` |
 | 5 | Reboot | `./bench.sh mark-survivors` before, boot hook after |
 | 6 | Quality parity | `./bench.sh parity-local tasks.tsv` |
@@ -70,11 +90,11 @@ every actor the script made.
   is skipped when nothing changed, so this is an upper bound (run 8: 174 s, but no step was
   redone). It is `-1` when the resumed run started from the pushed branch instead of a
   checkpoint: everything on that branch was already safe.
-- `kill-task` does not check which pc-agent the heal timer runs. In `bench-out/results.csv`,
-  `kill_task` runs 2 and 3 are void: another deploy had switched `~/agents/agent-config` to
-  code without requeue, so heal suspended the actor and the task was lost as before.
+- `kill-task` does not check which version of the orchestrator is running. In
+  `bench-out/results.csv`, `kill_task` runs 2 and 3 are void: another deploy had switched the
+  orchestrator to code that does not queue lost tasks again, so the task was lost as before.
 - `kill_task` run 7 failed after a full recovery: the resumed run found all six steps pushed,
   then GitHub refused to open the pull request (GraphQL "Something went wrong"). Run 8 repeated
   the same kill point and passed.
-- In `bench-out/results.csv`, `coldstart` run 1 is void (a harness bug, fixed in the history of
-  `bench.sh`), and test 6 has not been run.
+- In `bench-out/results.csv`, `coldstart` run 1 is void (a harness bug, fixed in `bench.sh` before
+  the later runs), and test 6 has not been run.
