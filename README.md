@@ -47,6 +47,7 @@ December 2026. Small samples: read these as "works on this rig", not as general 
 | Cluster internet cut for 120 s mid-task | 5 of 5 tasks continued on their own | 5 | `bench-out/results.csv` |
 | Same tasks, local vs actor | 12 of 12 solved in both, no operator action | 24 | `parity/results/` |
 | Twelve agents at once, 4 workers x 3 slots | 12 of 12 tasks done in 40 to 60 s; about 190 MB per agent; load 16.6 on 16 cores; 12 sleeping agents woken in under 0.9 s | 1 | `scale/results/` |
+| Agent tries hosts outside its egress allowlist | 5 of 5 unlisted hosts blocked (by name and by IP); listed hosts open | 1 | `egress/` |
 | Cold start after boot | first actor running about 105 s after boot (median) | 3 | `bench-out/results.csv` |
 
 Every result is one row in `bench-out/results.csv`:
@@ -64,6 +65,7 @@ ts_iso,test,run,metric,value,unit,notes
 | `boot/` | Boot hooks that run `bench.sh after-boot` (systemd user unit for Linux, LaunchAgent for macOS) |
 | `tasks.tsv` | Task list template for test 6 (replace the placeholders with your own repos) |
 | `scale/` | The twelve-agent test: the two scripts as run, and their results |
+| `egress/` | The egress allowlist test: command, output and gateway log |
 | `starter/` | A minimal kit to reproduce the "agent sleeps while it waits for a human answer" flow yourself: image, actor template, egress policy, worker pool, a small CLI and a README |
 | `bench-out/` | Results from the rig described in `bench-out/passport.txt` |
 
