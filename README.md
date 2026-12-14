@@ -5,6 +5,8 @@ Measurement harness for running Claude Code agents as actors on
 whether agents can run unattended on one box: cold start, suspend and resume, a killed worker,
 a network outage, a reboot, and how many actors fit.
 
+The write-up, with what the numbers mean: [Coding agents that sleep while they wait for me](https://dev.to/artemiy_kosarev_76633b0cd/coding-agents-that-sleep-while-they-wait-for-me-1m6i).
+
 **Start here:** to run a Claude Code agent that sleeps while it waits for your answer, use
 [`starter/`](starter/README.md). It takes about 30 minutes on a kind cluster with Substrate.
 
